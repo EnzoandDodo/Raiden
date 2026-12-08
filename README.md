@@ -15,7 +15,7 @@ A vertical-scrolling shoot-'em-up in the spirit of Raiden, built with WebGPU as 
 
 ## Run
 
-Open `raiden.html` in a browser with WebGPU (current Chrome, Edge, or Safari). No build step, no dependencies.
+Open `raiden.html` (or `index.html`, which redirects to it, e.g. on GitHub Pages) in a browser with WebGPU (current Chrome, Edge, or Safari). No build step, no dependencies.
 
 **Controls:** phone full screen: the field is 540 wide and its height follows the screen aspect (800-1300), so the game fills the whole phone screen; on touch devices it also requests browser fullscreen and portrait lock when a run starts. Drag anywhere on the screen, including the black bars in fullscreen (the ship moves relative to where it is, so you never have to touch it), or arrow keys / WASD. Firing is automatic. Bomb by tapping the bomb icon, Space or B. Enter or tap restarts after game over.
 
