@@ -196,6 +196,11 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Large = transports, one per stage, cycling C-17, C-5M, C-130J. They fly nose-down, descend to the upper screen, sway slowly for 14 s, then leave. Fire: twin 5-bullet fans from the wings, an aimed 4-shot spread from the nose, and every fourth volley a 13-bullet downward half-ring. 200-300 HP (scaled), 10000 points, a big multi-explosion and three pickups. The hitbox is a capsule along the wings
 - Sprites are cut-outs from a reference photo: transports by colour (the aircraft are blue-grey, the concrete is beige, and dark ground shadows are dropped), helicopters with ISNet plus a darkness threshold, with the rotor blades removed. They are packed in a 1200x512 WebP atlas (`#xdata`, six 400x256 cells, shader kind 21 on binding 9)
 
+**Solid (non-transparent) aircraft**
+- The player aircraft and wingman, all air enemies, ground vehicles, helicopters, transports and battleship bosses are now drawn solid. Before, every sprite was blended additively and the canvas alpha over the background video came from brightness, so the video showed through the darker parts of every aircraft
+- Each texture sprite now writes its own opacity (shader output alpha = texture alpha). The sprite pipeline blends with `one, one-minus-src-alpha`: glow effects output alpha 0 and still add up as before, while textured sprites cover what is under them. The HDR target clears to alpha 0 in video mode, and the composite pass uses the larger of brightness and this opacity as the canvas alpha
+- Bullets, explosions, rotor discs, the laser and the shield are unchanged (still blended additively)
+
 **No-glow player**
 - The player aircraft (and the wingman, which uses the same sprites) is capped below the bloom threshold, so it no longer glows. The afterburner flames still glow
 
