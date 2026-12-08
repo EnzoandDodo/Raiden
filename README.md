@@ -175,7 +175,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Credits: The Britons and Vibing Over Venus are tagged as by Kevin MacLeod. Confirm each track's license before distributing the game
 
 **Background video**
-- `bg.mp4` must be in the same folder as `raiden.html`, and it is now in the repository. It is a 22 s aerial clip of a coastal headland and lighthouse at sunrise (from a Music Life Channel video supplied by the user), re-encoded for the web: H.264 High, 1280x720, 30 fps, CRF 26, no audio, faststart, about 2.4 MB. The last 1.5 s cross-fades into the opening frames, so the loop has no visible jump. `object-fit: cover` crops it to the portrait play field
+- `bg.mp4` must be in the same folder as `raiden.html`, and it is in the repository. It is a 22 s aerial clip of a coastal headland and lighthouse at sunrise (from a Music Life Channel video supplied by the user). The source is only 1280x720 and landscape, while the play field is portrait, so the clip is pre-cropped to the centre portrait region (486x720), upscaled to 1080x1600 with Lanczos and a mild unsharp mask, and encoded as H.264 High, CRF 21, 30 fps, no audio, faststart (about 7.6 MB). This is much sharper than letting the browser crop and stretch a 720p frame. The last 1.5 s cross-fades into the opening frames, so the loop has no visible jump. A higher-resolution source (1080p or 4K) would make it sharper still
 - The browser plays it directly in a `<video>` element behind a transparent WebGPU canvas; it is not copied into WebGPU
 - Muted, looping, cover-fit (about the middle 38% of the width is visible). Brightness and speed are adjustable
 - If the video cannot load, the plain stage background is drawn instead
