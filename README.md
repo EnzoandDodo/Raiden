@@ -56,7 +56,7 @@ The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 poin
 
 ## Shield
 
-The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time and absorbs one hit (the hit ends it early), and the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
+The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time. Every enemy bullet that reaches the ring (70 px radius) disappears with a small spark, and the shield stays up for its full time. Ramming an enemy still uses up the shield instead of a life. The button the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
 
 While the shield is up, a single thin line (about 2 px wide, 70 px in radius, shader kind 28) circles the player. Two bright comet-like arcs with fading tails sweep around it, and fine dashes rotate with them (about 0.6 turns per second). It blinks during its last 2 seconds.
 
