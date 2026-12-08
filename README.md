@@ -54,6 +54,21 @@ The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +
 
 The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a wide continuous beam (it hits anything within 54 px of the ship's line, plus the target's radius) fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
 
+## Difficulty
+
+The settings panel (⚙) has a difficulty button: 簡單 (easy), 普通 (normal, the default), 困難 (hard) and 地獄 (hell). Press it to cycle through the levels. The choice is saved, is shown on the start menu, and takes effect when the next game starts.
+
+| | 簡單 | 普通 | 困難 | 地獄 |
+|---|---|---|---|---|
+| Starting lives | 7 | 5 | 4 | 3 |
+| Enemy HP | ×0.6 | ×1 | ×1.4 | ×2 |
+| Boss hull and turret HP | ×0.6 | ×1 | ×1.4 | ×2 |
+| Enemy bullet speed | ×0.8 | ×1 | ×1.15 | ×1.3 |
+| Enemy fire rate | ×0.7 | ×1 | ×1.3 | ×1.7 |
+| Score | ×0.5 | ×1 | ×1.5 | ×2.5 |
+
+The fire rate applies to every enemy that shoots: air enemies, ground vehicles, helicopters, transports, the boss and its turrets. The loop (lap) difficulty increase still applies on top.
+
 ## Shield
 
 The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time. Every enemy bullet that reaches the ring (70 px radius) disappears with a small spark and a short metallic "ting" (synthesized, at most one every 0.06 s, slightly random pitch), and the shield stays up for its full time. Ramming an enemy still uses up the shield instead of a life. The button the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
