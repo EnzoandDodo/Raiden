@@ -53,7 +53,7 @@ The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +
 
 ## Laser
 
-The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a continuous beam fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
+The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a wide continuous beam (it hits anything within 54 px of the ship's line, plus the target's radius) fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
 
 ## AI wingman (玩家＋AI)
 
