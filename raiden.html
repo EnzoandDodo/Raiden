@@ -442,7 +442,8 @@ S.fire-=dt;if(S.fire<=0){S.fire=SH[S.ty].rate*(S.l>0?.5:1);shootX(S);hmShot()}
 P(S.x+(R()-.5)*14,S.y+hh.s[1]*.8,(R()-.5)*24,170+R()*120,.2,2.4,[1.3,.55,.15],14);wingStep(dt)}
 if(!over){if(ph=='play'&&t-t0>=LOOP){spawnBoss()}if(ph=='clear'){phT+=dt;if(phT>3.5)nextStage()}}
 while(ph=='play'&&q.length&&q[0].t<=t)spawn(q.shift());if(ph=='play'&&!q.length)gen();
-for(const b of pb){if(b.h){let m=null,md=1e9;for(const e of en){if(e.down)continue;const d=(e.x-b.x)**2+(e.y-b.y)**2;if(e.y>-40&&d<md){md=d;m=e}}
+const podT=en.some(e=>e.k=='bp'&&!e.down&&!e.dead&&e.y>-40);
+for(const b of pb){if(b.h){let m=null,md=1e9;for(const e of en){if(e.down||(podT&&e.k!='bp'))continue;const d=(e.x-b.x)**2+(e.y-b.y)**2;if(e.y>-40&&d<md){md=d;m=e}}
 if(m){let a=Math.atan2(b.vy,b.vx),df=Math.atan2(m.y-b.y,m.x-b.x)-a;df=Math.atan2(Math.sin(df),Math.cos(df));a+=Math.max(-10*dt,Math.min(10*dt,df));b.vx=Math.cos(a)*b.sp;b.vy=Math.sin(a)*b.sp}
 else{const s=Math.hypot(b.vx,b.vy)||1;b.vx*=b.sp/s;b.vy*=b.sp/s}
 }
@@ -460,7 +461,7 @@ else if(e.k=='B'||e.k=='bp')bossAI(e,dt);else if(e.gr)gAI(e,dt);else{if(e.y<170)
 if(e.fire<=0&&e.y>0){e.fire=1.7;for(let i=0;i<14;i++)eshot(e.x,e.y,e.rot+i*6.283/14,170,2)}}}
 for(const b of eb){b.x+=b.vx*dt;b.y+=b.vy*dt}
 const enH=en.some(e=>e.k=='bp')?en.filter(e=>e.k=='bp').concat(en.filter(e=>e.k!='bp')):en;
-for(const b of pb)for(const e of enH)if(!e.down&&!(b.z&&e.gr)&&edx(e,b.x)**2+(b.y-e.y)**2<(e.r+(b.p?22:12))**2){if(b.p){b.hs=b.hs||new Set();if(b.hs.has(e))continue;b.hs.add(e)}
+for(const b of pb)for(let e of enH)if(!e.down&&!(b.z&&e.gr)&&edx(e,b.x)**2+(b.y-e.y)**2<(e.r+(b.p?22:12))**2){if(e.k=='B'&&e.pods>0){const tp=en.find(o=>o.bo===e&&!o.down&&!o.dead&&Math.abs(o.x-b.x)<o.r+8);if(tp)e=tp}if(b.p){b.hs=b.hs||new Set();if(b.hs.has(e))continue;b.hs.add(e)}
 e.hp-=b.d*(e.k=='B'&&e.pods>0?.15:1);e.hit=.06;P(b.x,b.y,(R()-.5)*200,-R()*120,.25,4,[2.5,2,1]);
 if(b.z){let c=0;for(const o of en)if(o!==e&&!o.gr&&!o.down&&c<3&&(o.x-e.x)**2+(o.y-e.y)**2<62500){o.hp-=b.d*.8;o.hit=.06;c++;ar.push({x1:e.x,y1:e.y,x2:o.x,y2:o.y,l:.18})}}
 if(!b.p){b.dead=1;break}}

@@ -166,7 +166,8 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
   - The boss dies (stage clear, big explosions, rewards) only once the hull and every turret are destroyed, in either order. Nagato has no turrets, so it dies when its hull does
   - The hull still takes only 15% damage while any turret is alive
   - Wrecks are ignored by bullets, the laser, bombs, the shockwave, chain lightning, homing shots and the AI
-  - Bullet hits are now tested against turrets before the hull. Turrets sit on the hull, so before this fix normal bullets always hit the hull first and could not damage the turrets
+  - Turrets sit on the hull, whose hit radius is larger, so bullets used to hit the hull first and could barely damage a turret. Now, when a shot hits the hull and a live turret is in the same column (within the turret radius + 8 px), the turret takes the damage
+  - Missiles and other homing shots target live turrets first; they go after the hull and other enemies only when no turret is left
 - Smoke is a new opaque particle (shader kind 29): a soft, slightly lumpy dark-grey puff that grows, rises and fades. It writes opacity, so it covers the video instead of being added on top of it
 - Bosses are drawn at twice their original size (`BSZ=2`, hitbox scaled too, about 680-880 px long) and have three times their original HP (`BHP=3`). Because the ships are now longer than the 540 px screen, the bow and stern run off the edges. The sway is kept small (at least 30 px), and the pods are kept inside the screen so they can always be destroyed. The entry speed was raised to 100 px/s
 - Clearing stage 10 shows the all-clear screen
