@@ -21,7 +21,7 @@ Open `raiden.html` (or `index.html`, which redirects to it, e.g. on GitHub Pages
 
 ## HUD
 
-The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, missile, laser and shield stock, and the invincibility timer are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
+The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, missile, and laser and shield stock are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
 
 The boss health bar is a borderless 3D-style red bar to the right of the score, with no glow; the lost part of the bar is fully transparent.
 
@@ -39,7 +39,6 @@ The boss health bar is a borderless 3D-style red bar to the right of the score, 
 | Z (laser) | +1 laser to the stock (max 30; at 30 it gives +500) |
 | 1 (life) | +1 life (max 30) |
 | Y (wingman) | Loyal wingman (single-player modes only) |
-| V (invincibility aura) | +15 s, no damage from bullets or collisions |
 
 Every pickup also gives +500 points.
 
@@ -58,6 +57,10 @@ The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 poin
 ## Shield
 
 The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time and absorbs one hit (the hit ends it early), and the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
+
+While the shield is up, a flowing ring of light circles the player: a soft pulsing halo, two counter-rotating arc rings and ten glowing beads with short trails orbiting the ship. It blinks during its last 2 seconds.
+
+The invincibility pickup (V) has been removed from the drop table.
 
 ## AI wingman (玩家＋AI)
 
