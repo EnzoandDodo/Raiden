@@ -195,6 +195,18 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Large = transports, one per stage, cycling C-17, C-5M, C-130J. They fly nose-down, descend to the upper screen, sway slowly for 14 s, then leave. Fire: twin 5-bullet fans from the wings, an aimed 4-shot spread from the nose, and every fourth volley a 13-bullet downward half-ring. 200-300 HP (scaled), 10000 points, a big multi-explosion and three pickups. The hitbox is a capsule along the wings
 - Sprites are cut-outs from a reference photo: transports by colour (the aircraft are blue-grey, the concrete is beige, and dark ground shadows are dropped), helicopters with ISNet plus a darkness threshold, with the rotor blades removed. They are packed in a 1200x512 WebP atlas (`#xdata`, six 400x256 cells, shader kind 21 on binding 9)
 
+**No-glow enemies and 3D bullets**
+- Enemies no longer glow: the red halo under air enemies and the ring around gunners are gone, and every enemy texture (air enemies, ground vehicles, helicopters, transports, battleships) is capped below the bloom threshold in the shader (`cap()`), so bloom never picks them up. The hit flash is a mild whitening instead of a bright flash. Boss pods are drawn as shaded steel gun turrets whose barrels track the player (shader kind 27)
+- All bullets and missiles were redesigned as solid, lit 3D objects with motion, and none of them glow (also capped below the bloom threshold). There are five new shader shapes, all lit from the upper left with a specular highlight:
+  - kind 23: a ball with spinning stripes
+  - kind 24: a pointed shell with rifling that rolls around it and a dark driving band
+  - kind 25: a missile with a nose cone, two fin pairs that visibly roll and a flickering exhaust
+  - kind 26: a disc that flips edge-on as it spins
+  - kind 27: the turret
+- Enemy bullets: each of the 12 bullet types uses one of these shapes in its own colour (balls, shells and needles, spinning discs, and boss-pod missiles). Shells, needles and missiles point along their flight direction, and every bullet has a random spin phase
+- Player shots: steel shells (main gun), violet needles (fast gun), green spinning balls (piercing shots), spinning discs (chain shots), orange-tipped missiles (homing shots) and larger red-nosed missiles from the missile button
+- This also fixes an old bug: two enemy bullet types used shader kinds 17 and 19, which had become the item and ground-vehicle textures, so they were drawn as pieces of those atlases
+
 ## Known limitations
 
 - Particles are simulated on the CPU (instanced on the GPU); compute-shader migration is planned
