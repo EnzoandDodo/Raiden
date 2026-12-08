@@ -25,6 +25,24 @@ The stage number (3D digits) is at the top left with the score to its right. Liv
 
 The boss health bar is a borderless 3D-style red bar to the right of the score, with no glow; the lost part of the bar is fully transparent.
 
+## Pickups
+
+| Icon | Effect |
+|---|---|
+| P (power) | Three pickups raise the power level by one (max 30) |
+| B (bomb) | +1 bomb (max 30) |
+| S (shield) | +10 s shield; absorbs one hit |
+| H (missile) | +1 homing missile stock (max 30) |
+| M (medal) | +3000 points |
+| L (rapid fire) | +10 s, double fire rate |
+| W (triple shot) | +10 s, F-22 bullets deal 3x damage |
+| Z (laser) | +8 s, continuous laser beam straight ahead |
+| 1 (life) | +1 life (max 30) |
+| Y (wingman) | Loyal wingman (single-player modes only) |
+| V (invincibility aura) | +15 s, no damage from bullets or collisions |
+
+Every pickup also gives +500 points.
+
 ## Lives and bombs
 
 Lives and bombs can each accumulate up to 30 (previously 9). A life pickup at 30 lives gives +2000 points instead; bomb pickups and the lap-clear bonus bomb stop at 30.
@@ -47,10 +65,11 @@ The 3D gear icon (top right), **P** or **Esc** opens Settings. A running game pa
 | Music volume (音樂音量) | 0-100% in steps of 5, default 60; saved. 0 is silent | |
 | AI mode (AI 模式) | Off (關) → AI single (AI 單機: AI flies your ship) → Player + AI (玩家＋AI: you fly, an AI wingman joins) | I |
 | Auto next lap (自動繼續下一輪) | Off (關) / On (開), default off; saved. When on, clearing stage 10 skips the all-clear screen and starts the next lap after about 2.5 s (same as pressing 繼續) | |
-| Game speed (遊戲速度) | ×1, ×2, ×4 | |
+| Aircraft (戰機) | Cycles F-22 → F-15EX → F-16C → F-35A; saved. Keys 1-4 in the start menu also pick one | |
+| Game speed (遊戲速度) | ×1, ×2, ×4. Runs 1, 2 or 4 normal 1/60 s steps per tick, so fast bullets still hit at ×4 | |
 | Background brightness (背景亮度) | 10-100%, default 100 (original video); saved | |
 | Background speed (背景播放速度) | 0.5×, 0.75×, 1×, 1.5×, 2×; saved. Separate from game speed | |
-| Restart (重新開始) | Ends the current run and returns to aircraft selection; high score is kept | |
+| Restart (重新開始) | Ends the current run and returns to the start menu; high score is kept | |
 | Fullscreen (全螢幕) | Hidden where the browser has no Fullscreen API, e.g. iPhone Safari | F |
 
 ## Current features (M1 - M5)
@@ -63,15 +82,15 @@ The 3D gear icon (top right), **P** or **Esc** opens Settings. A running game pa
 - Script-driven wave system (loops with rising difficulty), three enemy types: scout, gunner (aimed shots), spinner (ring bursts)
 
 **M3 - aircraft and weapons**
-- Four selectable US fighters, each with its own SDF silhouette: F-22 Raptor (spread + lightning), F-15EX Eagle II (piercing plasma), F-16C Fighting Falcon (rapid lasers), F-35A Lightning II (homing missiles), each with power levels 1-5
-- Dropped items are pre-rendered 3D-style blocks (10 icons x 24 pre-rendered rotation frames, 1536x640 atlas `#idata`, so each tile spins in 3D about its vertical axis at a random phase): chunky extruded tiles with a glyph each (power, bomb, shield, missile, medal, rapid fire, triple shot, laser, life, wingman). Flat color faces only: no glow, gloss, pulse or collection ring
+- Four selectable US fighters, each with its own SDF silhouette: F-22 Raptor (spread + lightning), F-15EX Eagle II (piercing plasma), F-16C Fighting Falcon (rapid lasers), F-35A Lightning II (homing missiles), each with power levels 1-30 (levels above 5 add extra bullets; three P pickups raise the level by one)
+- Dropped items are pre-rendered 3D-style blocks (11 icons x 24 pre-rendered rotation frames, 1536x704 atlas `#idata`, so each tile spins in 3D about its vertical axis at a random phase): chunky extruded tiles with a glyph each (power, bomb, shield, missile, medal, rapid fire, triple shot, laser, life, wingman, invincibility aura). Flat color faces only: no glow, gloss, pulse or collection ring
 - The bottom HUD and the bomb button sit 60 px above the bottom edge; the AI ship now hovers higher (280 px above the field bottom, 210 px during boss fights)
 - Loyal wingman pickup (purple jet icon): drops in single-player modes (off / AI solo) from kills (rare) and from every boss while you have no wingman. It is an AI-flown fighter of a different type that follows and shoots; one hit destroys it and it does not come back (a new pickup is needed). A second pickup while it is alive gives +2000. In the player+AI mode the existing respawning AI wingman is used instead
-- Per-aircraft bombs: shockwave, heavy blast, laser sweep, homing missile swarm; bomb pickups (max 5)
+- Per-aircraft bombs: shockwave, heavy blast, laser sweep, homing missile swarm; bomb pickups (max 30)
 
 **M4 - stages, ground targets, boss**
 - Three stages (Grassland, City, Desert) with their own palette, wave script, and difficulty scaling; stage progression (center banners are hidden)
-- Ground targets scroll with the terrain: six US vehicles: M2 Bradley (static), M1A2 Abrams and M1A2 SEPv3 (move, double shot), M1E3 (heavy), Stryker, JLTV (unarmed supply vehicle); later stages add the heavier types; they leave glowing wreckage. Ship collisions ignore them, and lightning cannot hit them (all other weapons and bombs can)
+- Ground targets scroll with the terrain: six US vehicles: M2 Bradley (static), M1A2 Abrams and M1A2 SEPv3 (move, double shot), M1E3 (heavy), Stryker, JLTV (unarmed supply vehicle); later stages add the heavier types; they leave glowing wreckage that fades over 6 seconds. Ship collisions ignore them, and lightning cannot hit them (all other weapons and bombs can)
 - Stage 1 boss, the C-130J: two destructible wing pods shield the core (core takes 15% damage until both pods are down), three HP-based phases (aimed fans, ring bursts, dual spiral), on-screen HP bar
 
 ## Development plan
@@ -109,7 +128,7 @@ Turrets, tanks, trains, radar dishes, ships. They scroll with the terrain, can o
 ### 7. Ten stages
 1. Grassland 2. City 3. Desert 4. Ocean 5. Snow mountains 6. Jungle 7. Volcano 8. Space station 9. Alien world 10. Final fortress
 
-Each stage has scripted enemy waves, a mid-boss, and a stage boss.
+Each stage has scripted enemy waves and a stage boss (mid-bosses are planned, not yet implemented).
 
 ### 8. Bosses
 Multi-phase (pattern changes at HP thresholds), destructible parts, weak points, and a unique theme per stage (battleship, mechanical spider, giant tank, phoenix, mothership, and so on).
@@ -132,7 +151,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Audio: all sound effects are real instrument samples: short WAVs (22 kHz mono, embedded in `#sfxj`) rendered from the TimGM6mb General MIDI SoundFont, using marimba, xylophone, harp and taiko for the four aircraft shots, drum kit + timpani + taiko + crash cymbal for explosions (3 sizes) and bombs, orchestra hit for damage, glockenspiel/celesta for pickups, brass for the boss warning and trumpet + glockenspiel for the stage-clear fanfare. The old synthesized sounds remain only as a fallback if decoding fails: per-aircraft shot sounds, explosions, hits, pickups, bombs, boss warning, stage-clear jingle, plus background music (below). Audio starts on first tap or key press
 - UI: pause (with auto-pause), settings panel with effects and music volume, high score on the HUD, last aircraft starred in the menu, game-over and all-clear screens show score and best; lives, power and bombs moved to the bottom-left so they no longer crowd the boss bar
 - Save data: high score, best stage reached, volumes and last aircraft are stored in `localStorage` (key `raiden.v1`; silently skipped if storage is blocked)
-- Performance: per-frame allocations removed (uniform uploads, entity list filtering is now in place), explosion particle counts scale with render quality, and render resolution drops automatically in steps (down to 55%) if frame time stays above 20 ms
+- Performance: per-frame allocations removed (uniform uploads, entity list filtering is now in place), explosion particle counts scale with render quality, and render resolution drops automatically in steps (down to 55%) if the average frame time stays above 18 ms, and rises again below 11 ms
 
 **Background music**
 - Four tracks are embedded in `raiden.html` (MP3 96 kbps, loudness-normalized, each limited to 5 minutes with a fade-out when trimmed): Galactic Rap, Sergio's Magic Dustbin, The Britons, Vibing Over Venus
@@ -154,6 +173,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 ## Known limitations
 
 - Particles are simulated on the CPU (instanced on the GPU); compute-shader migration is planned
-- Sound effects are mostly synthesized and basic
+- Sound effects fall back to basic synthesized sounds if the embedded samples cannot be decoded
+- No mid-bosses yet
 - If the video cannot play, stage terrain is palette-only (no per-stage ground art)
 - Boss attack patterns are shared across bosses, so differences come from combinations, movement and pod layout
