@@ -173,7 +173,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 
 **Photo enemies**
 - The three air enemy types (scout, gunner, spinner) are cut-outs of 20 fighters from a reference ramp photo, embedded as a 5x4 PNG atlas (96 px cells, `#adata`) and drawn as textured sprites with a red aura and hit flash. Each spawn picks a random aircraft from its type's pool: light jets for scouts, mid-size fighters for gunners, heavy ones (A-10 style, camo bomber, Tornado style) for spinners. If the atlas fails to load, the old neon shapes are used
-- The cut-outs were made by color-distance segmentation, so a few light-gray wing tips are clipped
+- The cut-outs were redone with the ISNet background-removal model (via rembg) instead of color-distance segmentation: ground shadows and concrete are removed, each mask is cleaned of thin artifacts (such as cracks in the concrete), parts the model missed are filled in from the mirrored other half (only where the pixels differ from the concrete, except #1 whose light digital camo matches it), and tilted aircraft (#15 A-10 style, #19 Tornado style) are rotated upright. Each aircraft is scaled to fill its cell
 
 ## Known limitations
 
