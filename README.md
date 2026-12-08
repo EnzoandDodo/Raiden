@@ -21,7 +21,7 @@ Open `raiden.html` (or `index.html`, which redirects to it, e.g. on GitHub Pages
 
 ## HUD
 
-The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, missile and laser stock, and active timers (shield, invincibility) are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
+The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, missile, laser and shield stock, and the invincibility timer are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
 
 The boss health bar is a borderless 3D-style red bar to the right of the score, with no glow; the lost part of the bar is fully transparent.
 
@@ -31,7 +31,7 @@ The boss health bar is a borderless 3D-style red bar to the right of the score, 
 |---|---|
 | P (power) | Three pickups raise the power level by one (max 30) |
 | B (bomb) | +1 bomb (max 30) |
-| S (shield) | +10 s shield; absorbs one hit |
+| S (shield) | +1 shield to the stock (max 30; at 30 it gives +500) |
 | H (missile) | +1 homing missile stock (max 30) |
 | M (medal) | +3000 points |
 | L (rapid fire) | +10 s, double fire rate |
@@ -54,6 +54,10 @@ The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +
 ## Laser
 
 The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a wide continuous beam (it hits anything within 54 px of the ship's line, plus the target's radius) fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
+
+## Shield
+
+The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time and absorbs one hit (the hit ends it early), and the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
 
 ## AI wingman (玩家＋AI)
 
