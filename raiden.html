@@ -261,7 +261,7 @@ const pickB=a=>a[(R()*a.length)|0];
 function sfxPlay(k,s){if(!sbReady)return false;const r=.95+R()*.1;
 if(k==0)playBuf(pickB(SBK.shot[S.ty]||SBK.shot[0]),.5,r);else if(k==1)playBuf(SBK.boom[s<14?0:s<32?1:2],.85,r);else if(k==2)playBuf(pickB(SBK.hit),.9,r);else if(k==3)playBuf(pickB(SBK.pickup),.8,1);
 else if(k==4)playBuf(SBK.bomb[0],1,1);else if(k==5)playBuf(SBK.warn[0],.8,1);else playBuf(SBK.clear[0],.9,1);return true}
-function sfx(k,s=20){if(!AC||AC.state!='running')return;const n=AC.currentTime;if(n-(sfxT[k]||0)<[.07,.04,.3,.05,.5,1,1][k])return;sfxT[k]=n;if(sfxPlay(k,s))return;
+function sfx(k,s=20){if(!AC||AC.state!='running')return;const n=AC.currentTime;if(n-(sfxT[k]||0)<[.07,.04,.3,.05,.5,1,1,.06][k])return;sfxT[k]=n;if(k==7){const f=1+R()*.15;tn(2400*f,1500*f,.09,'sine',.07);tn(3600*f,2200*f,.05,'triangle',.03);nz(.04,.05,6000);return}if(sfxPlay(k,s))return;
 if(k==0){const y=S.ty;tn([900,300,1400,600][y],[300,120,500,200][y],.07,['square','sawtooth','square','triangle'][y],.03)}
 else if(k==1)drum(s);
 else if(k==2){nz(.5,.5,900);tn(220,40,.5,'sawtooth',.2)}
@@ -459,7 +459,7 @@ e.hp-=b.d*(e.k=='B'&&e.pods>0?.15:1);e.hit=.06;P(b.x,b.y,(R()-.5)*200,-R()*120,.
 if(b.z){let c=0;for(const o of en)if(o!==e&&!o.gr&&c<3&&(o.x-e.x)**2+(o.y-e.y)**2<62500){o.hp-=b.d*.8;o.hit=.06;c++;ar.push({x1:e.x,y1:e.y,x2:o.x,y2:o.y,l:.18})}}
 if(!b.p){b.dead=1;break}}
 if(!over&&(S.lz||0)>0){for(const e of en){if(e.dead||e.y<-6||e.y>S.y+10)continue;if(edx(e,S.x)<e.r+54){e.hp-=32*dt*(e.k=='B'&&e.pods>0?.15:1);e.hit=.05}}}for(const e of en)if(e.hp<=0&&!e.dead)kill(e);
-if(!over&&S.sh>0){let k=0;for(const b of eb)if((b.x-S.x)**2+(b.y-S.y)**2<5476){b.gone=1;if(k++<6)for(let i=0;i<3;i++)P(b.x,b.y,(R()-.5)*160,(R()-.5)*160,.18,2.2,[.5,1.6,2.4])}if(k)cmp(eb,b=>!b.gone)}
+if(!over&&S.sh>0){let k=0;for(const b of eb)if((b.x-S.x)**2+(b.y-S.y)**2<5476){b.gone=1;if(k++<6)for(let i=0;i<3;i++)P(b.x,b.y,(R()-.5)*160,(R()-.5)*160,.18,2.2,[.5,1.6,2.4])}if(k){cmp(eb,b=>!b.gone);sfx(7)}}
 if(!over){for(const b of eb)if(S.inv<=0&&(b.x-S.x)**2+(b.y-S.y)**2<144)hit();
 for(const e of en)if(!e.gr&&S.inv<=0&&edx(e,S.x)**2+(e.y-S.y)**2<(e.r+10)**2)hit()}
 for(const p of pk){p.y+=90*dt;p.t+=dt;if(!over){const mx=S.x-p.x,my=S.y-p.y,md=Math.hypot(mx,my);if(md<150&&md>1){const m=Math.min(md,360*dt);p.x+=mx/md*m;p.y+=my/md*m}}if(!over&&(p.x-S.x)**2+(p.y-S.y)**2<1600){p.dead=1;sfx(3);if(p.k=='B')S.bombs=Math.min(30,S.bombs+1);else if(p.k=='S'){if((S.shc||0)<30){S.shc=(S.shc||0)+1;msg.textContent='防護罩 +1'}else{score+=500;msg.textContent='防護罩已滿'}bnT=.8}else if(p.k=='H'){if((S.mc||0)<30)S.mc=(S.mc||0)+1;else score+=500}else if(p.k=='M')score+=3000;else if(p.k=='L')S.l=Math.min(999,(S.l||0)+10);else if(p.k=='W')S.w=Math.min(999,(S.w||0)+10);else if(p.k=='1'){if(S.lives<30){S.lives++;msg.textContent='生命 +1'}else{score+=2000;msg.textContent='生命已滿'}bnT=.9}else if(p.k=='Z'){if((S.lc||0)<30){S.lc=(S.lc||0)+1;msg.textContent='雷射 +1'}else{score+=500;msg.textContent='雷射已滿'}bnT=.8}else if(p.k=='V'){S.iv=Math.min(999,(S.iv||0)+15);msg.textContent='無敵光環 +15 秒';bnT=.9}else if(p.k=='Y'){if(aiMode!=0){score+=2000}else if(!wm){wm={x:S.x<W/2?S.x+110:S.x-110,y:S.y,ty:(S.ty+1+((R()*3)|0))%4,inv:2,fire:0,down:0,tilt:0,once:1};msg.textContent='忠誠僚機加入'}else{score+=2000;msg.textContent='僚機已在場'}bnT=.9}else {S.pu=(S.pu||0)+1;if(S.pu>=3){S.pu=0;S.pw=Math.min(30,S.pw+1);msg.textContent='POWER UP  LV '+S.pw;bnT=.8}}score+=500}}
