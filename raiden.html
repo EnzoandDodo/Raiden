@@ -342,13 +342,13 @@ const BOSS=[
 const BSZ=2,BHP=4.5,PHP=3;
 function spawnBoss(){ph='boss';q=[];const B=BOSS[stg],b={k:'B',B,sz:B.r*2.4*BSZ,hl:(B.hl||0)*BSZ,amp:Math.max(30,Math.min(B.amp,W/2-(B.hl||0)*BSZ-B.r*BSZ-6)),x:W/2,x0:W/2,y:-120*BSZ,age:0,fire:1.5,hit:0,rot:0,hp:B.hp*BHP*GD.bhp*(1+.5*lap),r:B.r*BSZ,sc:20000+stg*5000,pods:B.pods.length};b.mh=b.hp;en.push(b);
 for(const d0 of B.pods){const dx=b.hl?Math.max(-(W/2-30-b.amp),Math.min(W/2-30-b.amp,d0/150*b.hl*.9)):d0*.85*b.sz/150;en.push({k:'bp',bo:b,dx,x:W/2+dx,y:-100,age:0,fire:1+R(),hit:0,rot:0,hp:(90+12*(stg+lap*10))*PHP*GD.bhp,r:24,sc:2000})}msg.textContent='WARNING\n'+B.n;bnT=2.5;sfx(5)}
-function pat(e,id){const TP=[-.6,.2,-.2,.6,0],x=e.x+TP[(e.cnt||0)%5]*(e.hl||0),y=e.y+(e.hl?e.r*.55:0),dn=v=>{v=((v%6.2832)+6.2832)%6.2832;return v<.15||v>4.71?.15:v>2.99?2.99:v},a=dn(Math.atan2(S.y-y,S.x-x)),k=Math.min(2,1+(stg+lap*10)*.03),bk=6+(id%5),f=(aa,ss,yy=y)=>eshot(x,yy,aa,ss*k,bk);
+function pat(e,id){if(!e.tp){const pd=en.filter(o=>o.bo===e);e.tp=[-.6,.2,-.2,.6,0].map(f=>f*(e.hl||0)).filter(r=>pd.every(o=>Math.abs(r-o.dx)>o.r+16));if(!e.tp.length)e.tp=[0]}const x=e.x+e.tp[(e.cnt||0)%e.tp.length],y=e.y+(e.hl?e.r*.55:0),dn=v=>{v=((v%6.2832)+6.2832)%6.2832;return v<.15||v>4.71?.15:v>2.99?2.99:v},a=dn(Math.atan2(S.y-y,S.x-x)),k=Math.min(2,1+(stg+lap*10)*.03),bk=6+(id%5),f=(aa,ss,yy=y)=>eshot(x,yy,aa,ss*k,bk);
 if(id==0)for(let i=-2;i<=2;i++)f(a+i*.18,240,y+20);
 else if(id==1)for(let i=0;i<18;i++)f(.12+(i+.5)*.1612+Math.sin(e.rot)*.08,190);
 else if(id==2){const t=.15+(Math.sin(e.rot*3)*.5+.5)*2.84;f(t,230);f(3.1416-t,230)}
 else if(id==3)for(let i=0;i<4;i++)f(.15+((e.rot*2+i*.71)%2.84),200);
 else if(id==4)f(a,330);
-else if(id==5){const g=R()*(W-120)+60;for(let i=0;i<14;i++){const bx=20+i*(W-40)/13;if(Math.abs(bx-g)>50)eb.push({x:bx,y:y+30,vx:0,vy:170*k*GD.bs,kind:10})}}
+else if(id==5){const g=R()*(W-120)+60;for(let i=0;i<14;i++){const bx=20+i*(W-40)/13;if(Math.abs(bx-g)>50)eb.push({x:bx,y:e.hl?e.y+e.r+8:y+30,vx:0,vy:170*k*GD.bs,kind:10})}}
 else if(id==6)for(let i=-4;i<=4;i++)f(a+i*.1,260,y+20);
 else for(let i=0;i<24;i++)f(.1+(i+.5)*.1226+Math.sin(e.rot)*.05,150+(i%2)*70)}
 function smoke(e,rate){const f=rate*DT,n=(f|0)+(R()<f%1?1:0);for(let i=0;i<n;i++){const x=e.x+(e.k=='B'?(R()-.5)*1.6*e.hl:(R()-.5)*e.r*.6),y=e.y+(R()-.5)*e.r*.5;
