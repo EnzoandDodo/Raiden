@@ -501,9 +501,11 @@ function abtn(el,te,cnt,tm){const on=tm>0,v=menu?'hidden':'visible';if(el.style.
 function build(){n=0;bf=-1;
 const paStep=qs<.7?2:1,ebStep=qs<.65&&eb.length>280?2:1;
 for(const w of wk){const a=w.l/6;sp(w.x,w.y,w.r*1.4,w.r*1.4,.7,.2,.05,a,0,0);sp(w.x,w.y,w.r,w.r,.5,.15,.05,a,.5,7)}
+for(const e of en)if(e.gr)drawEn(e);
 for(const p of pk){const c=PK_COL[p.k]||PK_COL.P;if(icOK)sp(p.x,p.y,17,17,1,1,1,1,0,17,'PBSHMLWZ1YV'.indexOf(p.k)*24+((((p.t*.75+p.ph)%1)*24)|0));else if(p.k=='Z')sp(p.x,p.y,7,18,c[0],c[1],c[2],1,0,16);else{const z=p.k=='1'?16:14;sp(p.x,p.y,z,z,c[0],c[1],c[2],1,0,15)}}
 if(!over&&S.sh>0&&(S.sh>2||(t*10|0)%2==0))sp(S.x,S.y,74,74,.35,1.2,1.9,.9,t*4,28)
-for(const e of en){const h=e.hit>0;
+for(const e of en)if(!e.gr)drawEn(e);
+function drawEn(e){const h=e.hit>0;
 if(e.gr&&gtOK){const v=h?1.7:1;sp(e.x,e.y,15.6,42.5,v,v,v,1,0,19,GV[e.k])}
 else if(e.gr){const g=GT[e.k],c=h?[3,3,3]:g.c;sp(e.x,e.y,e.r*.72,e.r*1.1,c[0],c[1],c[2],.8,0,7);sp(e.x,e.y-e.r*.1,e.r*.45,e.r*.45,c[0],c[1],c[2],.9,0,0);
 if(g.f)sp(e.x,e.y,3,e.r*.95,c[0],c[1],c[2],1,Math.atan2(S.x-e.x,e.y-S.y),1)}

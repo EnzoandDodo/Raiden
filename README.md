@@ -200,6 +200,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - The player aircraft and wingman, all air enemies, ground vehicles, helicopters, transports and battleship bosses are now drawn solid. Before, every sprite was blended additively and the canvas alpha over the background video came from brightness, so the video showed through the darker parts of every aircraft
 - Each texture sprite now writes its own opacity (shader output alpha = texture alpha). The sprite pipeline blends with `one, one-minus-src-alpha`: glow effects output alpha 0 and still add up as before, while textured sprites cover what is under them. The HDR target clears to alpha 0 in video mode, and the composite pass uses the larger of brightness and this opacity as the canvas alpha
 - Bullets, explosions, rotor discs, the laser and the shield are unchanged (still blended additively)
+- Draw order: ground enemies are drawn first (before pickups, the shield, air enemies, bosses, bullets and the player), so every aircraft passes over them
 
 **No-glow player**
 - The player aircraft (and the wingman, which uses the same sprites) is capped below the bloom threshold, so it no longer glows. The afterburner flames still glow
