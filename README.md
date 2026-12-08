@@ -166,6 +166,11 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - If the video cannot load, the plain stage background is drawn instead
 - Confirm you have permission from the video's owner before distributing the game
 
+**Photo player aircraft**
+- The four player aircraft (and the wingman, which reuses them) are cut-outs of the F-22, F-15EX, F-16C and F-35A from a top-down ramp photo of U.S. fighters, embedded as a 4x1 PNG atlas (192x240 cells, `#pdata`). All four share one scale, so their relative sizes match the photo (the F-16 is the smallest)
+- Cut-out method: GrabCut segmentation, with ground shadows and the yellow taxi line forced to background, dark aircraft parts (canopies, nozzles, F-35 tail fins) protected, and the mask made left-right symmetric, so the outline is clean and shadow-free. The F-22 tail-plane roots, which sit in shadow in the photo, were filled in from the surrounding paint
+- Engine flames are placed at each aircraft's nozzles (`ny` / `nx` in the aircraft table)
+
 **Photo enemies**
 - The three air enemy types (scout, gunner, spinner) are cut-outs of 20 fighters from a reference ramp photo, embedded as a 5x4 PNG atlas (96 px cells, `#adata`) and drawn as textured sprites with a red aura and hit flash. Each spawn picks a random aircraft from its type's pool: light jets for scouts, mid-size fighters for gunners, heavy ones (A-10 style, camo bomber, Tornado style) for spinners. If the atlas fails to load, the old neon shapes are used
 - The cut-outs were made by color-distance segmentation, so a few light-gray wing tips are clipped
