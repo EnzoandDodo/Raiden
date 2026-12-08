@@ -196,7 +196,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Sprites are cut-outs from a reference photo: transports by colour (the aircraft are blue-grey, the concrete is beige, and dark ground shadows are dropped), helicopters with ISNet plus a darkness threshold, with the rotor blades removed. They are packed in a 1200x512 WebP atlas (`#xdata`, six 400x256 cells, shader kind 21 on binding 9)
 
 **No-glow player**
-- The player aircraft (and the wingman, which uses the same sprites) and their afterburner flames are capped below the bloom threshold, so the player no longer glows
+- The player aircraft (and the wingman, which uses the same sprites) is capped below the bloom threshold, so it no longer glows. The afterburner flames still glow
 
 **No-glow enemies and 3D bullets**
 - Enemies no longer glow: the red halo under air enemies and the ring around gunners are gone, and every enemy texture (air enemies, ground vehicles, helicopters, transports, battleships) is capped below the bloom threshold in the shader (`cap()`), so bloom never picks them up. The hit flash is a mild whitening instead of a bright flash. Boss pods are drawn as shaded steel gun turrets whose barrels track the player (shader kind 27)
