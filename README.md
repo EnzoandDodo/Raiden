@@ -159,6 +159,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Battleship hitbox is a capsule along the hull (half-length `hl`, radius `r`), used by bullets, the laser, ramming, the AI and the wingman. The sideways sway is limited so the hull never leaves the screen, and the pods sit along the hull as turrets
 - Battleships only fire downward: every pattern is clamped to downward angles (rings and spirals become lower half-circle fans) and fires from the lower edge of the hull at a rotating turret position (bow, midships, stern)
 - If the atlas fails to load, the old SDF silhouettes are drawn instead
+- Bosses are drawn at twice their original size (`BSZ=2`, hitbox scaled too, about 680-880 px long) and have three times their original HP (`BHP=3`). Because the ships are now longer than the 540 px screen, the bow and stern run off the edges. The sway is kept small (at least 30 px), and the pods are kept inside the screen so they can always be destroyed. The entry speed was raised to 100 px/s
 - Clearing stage 10 shows the all-clear screen
 
 **M6 - audio, UI, save data, performance**
