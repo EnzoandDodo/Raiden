@@ -58,11 +58,11 @@ The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 poin
 
 At startup a loading screen shows a progress bar and a percentage. Most of the bar follows how much of the embedded asset data has been read. The rest follows the images, sounds and background video getting ready. If something is slow, the screen still closes after about 15 seconds.
 
-The first screen shows only the RAIDEN title and the START button. The best score, aircraft and difficulty lines are no longer shown there; the aircraft and difficulty are still set in settings (⚙). The title and button use a 3D lit look: the title has a stacked edge for depth, and a band of light runs across the title, the button and the START text. The title is 0.7× and the START button 0.5× their first size.
+The first screen shows only the RAIDEN title and the START button. The best score, aircraft and difficulty lines are no longer shown there; the aircraft and difficulty are still set in settings (⚙). The title and button use a 3D lit look: the title has a stacked edge for depth, and a band of light runs across the title, the button and the START text. The title is 0.7× and the START button and the loading bar 0.5× their first size.
 
 ## Version
 
-The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.2**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
+The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.3**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
 
 ## Difficulty
 
