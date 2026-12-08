@@ -54,6 +54,10 @@ The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +
 
 The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a wide continuous beam (it hits anything within 54 px of the ship's line, plus the target's radius) fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
 
+## Version
+
+The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.0**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
+
 ## Difficulty
 
 The settings panel (⚙) has a difficulty button: 簡單 (easy), 普通 (normal, the default), 困難 (hard) and 地獄 (hell). Press it to cycle through the levels. The choice is saved, is shown on the start menu, and takes effect when the next game starts.
