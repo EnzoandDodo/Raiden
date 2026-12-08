@@ -21,7 +21,7 @@ Open `raiden.html` (or `index.html`, which redirects to it, e.g. on GitHub Pages
 
 ## HUD
 
-The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, and active timers (shield, missiles, laser) are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
+The stage number (3D digits) is at the top left with the score to its right. Lives, power, bombs, missile and laser stock, and active timers (shield, invincibility) are shown as 3D-style icons at the bottom left. The bomb button is a small drawn bomb at the bottom right. No in-game banners appear in the middle of the screen; only the pause, game-over and all-clear messages do.
 
 The boss health bar is a borderless 3D-style red bar to the right of the score, with no glow; the lost part of the bar is fully transparent.
 
@@ -36,7 +36,7 @@ The boss health bar is a borderless 3D-style red bar to the right of the score, 
 | M (medal) | +3000 points |
 | L (rapid fire) | +10 s, double fire rate |
 | W (triple shot) | +10 s, F-22 bullets deal 3x damage |
-| Z (laser) | +8 s, continuous laser beam straight ahead |
+| Z (laser) | +1 laser to the stock (max 30; at 30 it gives +500) |
 | 1 (life) | +1 life (max 30) |
 | Y (wingman) | Loyal wingman (single-player modes only) |
 | V (invincibility aura) | +15 s, no damage from bullets or collisions |
@@ -49,7 +49,11 @@ Lives and bombs can each accumulate up to 30 (previously 9). A life pickup at 30
 
 ## Homing missiles
 
-The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The missile button above the bomb button (or **N** / **M**) uses one: homing missiles fire alongside the main weapon for 30 seconds of game time, and the button shows the countdown. When the countdown ends, the salvo's missiles still in flight disappear. The button is invisible when the stock is 0 (it stays visible while a salvo is still running). The HUD shows the stock count; pressing while a salvo is active does nothing, and AI single mode uses missiles on its own.
+The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The missile button above the bomb button (or **N** / **M**) uses one: homing missiles fire alongside the main weapon for 15 seconds of game time, and the button shows the countdown. When the countdown ends, the salvo's missiles still in flight disappear. The button turns half-transparent when the stock is 0, and dims slightly with the countdown on it while a salvo runs. The HUD shows the stock count; pressing while a salvo is active does nothing, and AI single mode uses missiles on its own.
+
+## Laser
+
+The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The laser button above the missile button (or **L** / **K**) uses one: a continuous beam fires straight ahead for 15 seconds of game time, and the button shows the countdown. Like the missile button, it is half-transparent when the stock is 0. Pressing while the beam is active does nothing, and AI single mode fires the laser on its own when an enemy is in line ahead.
 
 ## AI wingman (玩家＋AI)
 
@@ -63,7 +67,7 @@ The 3D gear icon (top right), **P** or **Esc** opens Settings. A running game pa
 |---|---|---|
 | Effects volume (音效音量) | 0-100% in steps of 5; saved. 0 is silent | |
 | Music volume (音樂音量) | 0-100% in steps of 5, default 60; saved. 0 is silent | |
-| AI mode (AI 模式) | Off (關) → AI single (AI 單機: AI flies your ship) → Player + AI (玩家＋AI: you fly, an AI wingman joins) | I |
+| AI mode (AI 模式) | Off (關) → AI single (AI 單機: AI flies your ship) → Player + AI (玩家＋AI: you fly, an AI wingman joins). Default: AI single | I |
 | Auto next lap (自動繼續下一輪) | Off (關) / On (開), default off; saved. When on, clearing stage 10 skips the all-clear screen and starts the next lap after about 2.5 s (same as pressing 繼續) | |
 | Aircraft (戰機) | Cycles F-22 → F-15EX → F-16C → F-35A; saved. Keys 1-4 in the start menu also pick one | |
 | Game speed (遊戲速度) | ×1, ×2, ×4. Runs 1, 2 or 4 normal 1/60 s steps per tick, so fast bullets still hit at ×4 | |
