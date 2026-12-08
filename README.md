@@ -58,7 +58,7 @@ The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 poin
 
 The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time and absorbs one hit (the hit ends it early), and the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
 
-While the shield is up, a flowing ring of light circles the player: a soft pulsing halo, two counter-rotating arc rings and ten glowing beads with short trails orbiting the ship. It blinks during its last 2 seconds.
+While the shield is up, a flowing ring of light (about 70 px in radius, twice the original size) circles the player: a soft pulsing halo, two counter-rotating arc rings and ten glowing beads with short trails orbiting the ship. It blinks during its last 2 seconds.
 
 The invincibility pickup (V) has been removed from the drop table.
 
@@ -194,6 +194,9 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Medium = helicopters: AH-64E, UH-60 (top view) and MH-47G, picked at random. They hover, strafe left and right for about 11 s, then leave downward. They fire aimed 3-shot bursts, and every third volley is a 7-bullet downward fan. 60-95 HP (scaled per stage and loop), 3000 points, always drop a pickup. Rotors are drawn by the shader (kind 22): a spinning two-blade disc for the top-view UH-60, a flickering flat disc for the side-view AH-64E and MH-47G. Side-view helicopters face the way they are moving
 - Large = transports, one per stage, cycling C-17, C-5M, C-130J. They fly nose-down, descend to the upper screen, sway slowly for 14 s, then leave. Fire: twin 5-bullet fans from the wings, an aimed 4-shot spread from the nose, and every fourth volley a 13-bullet downward half-ring. 200-300 HP (scaled), 10000 points, a big multi-explosion and three pickups. The hitbox is a capsule along the wings
 - Sprites are cut-outs from a reference photo: transports by colour (the aircraft are blue-grey, the concrete is beige, and dark ground shadows are dropped), helicopters with ISNet plus a darkness threshold, with the rotor blades removed. They are packed in a 1200x512 WebP atlas (`#xdata`, six 400x256 cells, shader kind 21 on binding 9)
+
+**No-glow player**
+- The player aircraft (and the wingman, which uses the same sprites) and their afterburner flames are capped below the bloom threshold, so the player no longer glows
 
 **No-glow enemies and 3D bullets**
 - Enemies no longer glow: the red halo under air enemies and the ring around gunners are gone, and every enemy texture (air enemies, ground vehicles, helicopters, transports, battleships) is capped below the bloom threshold in the shader (`cap()`), so bloom never picks them up. The hit flash is a mild whitening instead of a bright flash. Boss pods are drawn as shaded steel gun turrets whose barrels track the player (shader kind 27)
