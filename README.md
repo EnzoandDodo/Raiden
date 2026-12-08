@@ -160,7 +160,7 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 - Battleships only fire downward: every pattern is clamped to downward angles (rings and spirals become lower half-circle fans) and fires from the lower edge of the hull at a rotating turret position (bow, midships, stern)
 - If the atlas fails to load, the old SDF silhouettes are drawn instead
 - Damage model (hull and turrets):
-  - The hull has 1.5 times its original HP (`BHP=1.5`, half of the previous triple HP)
+  - The hull has 4.5 times its original HP (`BHP=4.5`), and each turret has 3 times its original HP (`PHP=3`, (90 + 12 x stage) x 3)
   - Taking the hull to 0 HP does not kill the boss: the hull becomes a darkened wreck that pours dark smoke along its length (with small fire flickers) and stops firing its own patterns, while the remaining turrets keep firing
   - A destroyed turret also stays as a dark, smoking wreck. It is frozen in place and never fires again
   - The boss dies (stage clear, big explosions, rewards) only once the hull and every turret are destroyed, in either order. Nagato has no turrets, so it dies when its hull does

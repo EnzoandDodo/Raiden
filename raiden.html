@@ -336,9 +336,9 @@ const BOSS=[
 {n:'USS COLORADO',hp:1200,r:27.1,hl:144.0,pods:[-150,-75,75,150],col:[1.5,1.5,3],sh:3,sp:.5,amp:130,bob:20,ph:[[[6,5],.9],[[3],.2],[[2,7],.35]]},
 {n:'RN VITTORIO VENETO',hp:1400,r:26.5,hl:155.1,pods:[-100,100],col:[2.5,.6,2.5],sh:1,sp:1,amp:180,bob:30,ph:[[[1,0],.8],[[7,3],.5],[[2,4],.12]]},
 {n:'HMS KING GEORGE V',hp:2000,r:28.6,hl:156.5,pods:[-150,-75,75,150],col:[2.6,2,.8],sh:2,sp:.5,amp:140,bob:20,ph:[[[0,5],.8],[[7,1],.7],[[2,3,6],.12]]}];
-const BSZ=2,BHP=1.5;
+const BSZ=2,BHP=4.5,PHP=3;
 function spawnBoss(){ph='boss';q=[];const B=BOSS[stg],b={k:'B',B,sz:B.r*2.4*BSZ,hl:(B.hl||0)*BSZ,amp:Math.max(30,Math.min(B.amp,W/2-(B.hl||0)*BSZ-B.r*BSZ-6)),x:W/2,x0:W/2,y:-120*BSZ,age:0,fire:1.5,hit:0,rot:0,hp:B.hp*BHP*(1+.5*lap),r:B.r*BSZ,sc:20000+stg*5000,pods:B.pods.length};b.mh=b.hp;en.push(b);
-for(const d0 of B.pods){const dx=b.hl?Math.max(-(W/2-30-b.amp),Math.min(W/2-30-b.amp,d0/150*b.hl*.9)):d0*.85*b.sz/150;en.push({k:'bp',bo:b,dx,x:W/2+dx,y:-100,age:0,fire:1+R(),hit:0,rot:0,hp:90+12*(stg+lap*10),r:24,sc:2000})}msg.textContent='WARNING\n'+B.n;bnT=2.5;sfx(5)}
+for(const d0 of B.pods){const dx=b.hl?Math.max(-(W/2-30-b.amp),Math.min(W/2-30-b.amp,d0/150*b.hl*.9)):d0*.85*b.sz/150;en.push({k:'bp',bo:b,dx,x:W/2+dx,y:-100,age:0,fire:1+R(),hit:0,rot:0,hp:(90+12*(stg+lap*10))*PHP,r:24,sc:2000})}msg.textContent='WARNING\n'+B.n;bnT=2.5;sfx(5)}
 function pat(e,id){const TP=[-.6,.2,-.2,.6,0],x=e.x+TP[(e.cnt||0)%5]*(e.hl||0),y=e.y+(e.hl?e.r*.55:0),dn=v=>{v=((v%6.2832)+6.2832)%6.2832;return v<.15||v>4.71?.15:v>2.99?2.99:v},a=dn(Math.atan2(S.y-y,S.x-x)),k=Math.min(2,1+(stg+lap*10)*.03),bk=6+(id%5),f=(aa,ss,yy=y)=>eshot(x,yy,aa,ss*k,bk);
 if(id==0)for(let i=-2;i<=2;i++)f(a+i*.18,240,y+20);
 else if(id==1)for(let i=0;i<18;i++)f(.12+(i+.5)*.1612+Math.sin(e.rot)*.08,190);
