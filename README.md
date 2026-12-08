@@ -99,7 +99,7 @@ The 3D gear icon (top right), **P** or **Esc** opens Settings. A running game pa
 **M4 - stages, ground targets, boss**
 - Three stages (Grassland, City, Desert) with their own palette, wave script, and difficulty scaling; stage progression (center banners are hidden)
 - Ground targets scroll with the terrain: six US vehicles: M2 Bradley (static), M1A2 Abrams and M1A2 SEPv3 (move, double shot), M1E3 (heavy), Stryker, JLTV (unarmed supply vehicle); later stages add the heavier types; destroyed vehicles leave no wreckage. Each is drawn from a top-down photo of the six vehicles (`#gdata`, 6 cells of 100x272 px, one shared scale so tanks are larger than the JLTV; tanks are rotated so the gun points down). Outlines were traced by hand and refined with GrabCut along the edges. Type mapping: static gunner = M2 Bradley, double-shot mover = M1A2, fast double-shot = M1A2 SEPv3, heavy = M1E3, mover = Stryker, unarmed = JLTV. Ship collisions ignore them, and lightning cannot hit them (all other weapons and bombs can)
-- Stage 1 boss, the C-130J: two destructible wing pods shield the core (core takes 15% damage until both pods are down), three HP-based phases (aimed fans, ring bursts, dual spiral), on-screen HP bar
+- Stage 1 boss (originally the C-130J, now the battleship Yamato): two destructible wing pods shield the core (core takes 15% damage until both pods are down), three HP-based phases (aimed fans, ring bursts, dual spiral), on-screen HP bar
 
 ## Development plan
 
@@ -152,7 +152,10 @@ Multi-phase (pattern changes at HP thresholds), destructible parts, weak points,
 **M5 - full campaign**
 - Ten stages: Grassland, City, Desert, Ocean, Snow Mountains, Jungle, Volcano, Space Station, Alien World, Final Fortress. Each has its own palette; stages 4-10 use generated wave scripts that scale in density and enemy HP
 - Ten distinct bosses, one per stage, each with its own shape, movement, pod layout (0-4 destructible pods shielding the core) and three HP-based phases built from a shared pattern library (aimed fans, rings, spirals, rotating crosses, bullet curtains with a gap, double rings)
-- Bosses are transport aircraft drawn as SDF silhouettes (pods sit on the wings/rotors): C-130J, C-17, C-5M, MH-47G, then tougher II/III repeats (C-130J II, C-17 II, C-5M II with no pods, MH-47G II, C-17 III, C-5M III)
+- Bosses are battleships cut from a top-down reference photo, drawn bow-right from a texture atlas (`#bdata`, WebP, 640x1280, 10 cells of 640x128, shader kind 20 on binding 8). In stage order: IJN Yamato, USS Iowa, USS South Dakota, USS North Carolina, HMS Nelson, USS Tennessee, IJN Nagato (no pods), USS Colorado, RN Vittorio Veneto, HMS King George V. Ships keep their relative lengths (Yamato is about 440 px long)
+- Battleship hitbox is a capsule along the hull (half-length `hl`, radius `r`), used by bullets, the laser, ramming, the AI and the wingman. The sideways sway is limited so the hull never leaves the screen, and the pods sit along the hull as turrets
+- Battleships only fire downward: every pattern is clamped to downward angles (rings and spirals become lower half-circle fans) and fires from the lower edge of the hull at a rotating turret position (bow, midships, stern)
+- If the atlas fails to load, the old SDF silhouettes are drawn instead
 - Clearing stage 10 shows the all-clear screen
 
 **M6 - audio, UI, save data, performance**
