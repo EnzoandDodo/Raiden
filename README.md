@@ -49,7 +49,7 @@ Lives and bombs can each accumulate up to 30 (previously 9). A life pickup at 30
 
 ## Homing missiles
 
-The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +500 points). You start with 5. The missile button above the bomb button (or **N** / **M**) uses one: homing missiles fire alongside the main weapon for 30 seconds of game time, and the button shows the countdown. The button is invisible when the stock is 0 (it stays visible while a salvo is still running). The HUD shows the stock count; pressing while a salvo is active does nothing, and AI single mode uses missiles on its own.
+The missile pickup now adds one missile to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The missile button above the bomb button (or **N** / **M**) uses one: homing missiles fire alongside the main weapon for 30 seconds of game time, and the button shows the countdown. When the countdown ends, the salvo's missiles still in flight disappear. The button is invisible when the stock is 0 (it stays visible while a salvo is still running). The HUD shows the stock count; pressing while a salvo is active does nothing, and AI single mode uses missiles on its own.
 
 ## AI wingman (玩家＋AI)
 
@@ -90,7 +90,7 @@ The 3D gear icon (top right), **P** or **Esc** opens Settings. A running game pa
 
 **M4 - stages, ground targets, boss**
 - Three stages (Grassland, City, Desert) with their own palette, wave script, and difficulty scaling; stage progression (center banners are hidden)
-- Ground targets scroll with the terrain: six US vehicles: M2 Bradley (static), M1A2 Abrams and M1A2 SEPv3 (move, double shot), M1E3 (heavy), Stryker, JLTV (unarmed supply vehicle); later stages add the heavier types; they leave glowing wreckage that fades over 6 seconds. Ship collisions ignore them, and lightning cannot hit them (all other weapons and bombs can)
+- Ground targets scroll with the terrain: six US vehicles: M2 Bradley (static), M1A2 Abrams and M1A2 SEPv3 (move, double shot), M1E3 (heavy), Stryker, JLTV (unarmed supply vehicle); later stages add the heavier types; destroyed vehicles leave no wreckage. Each is drawn from a top-down photo of the six vehicles (`#gdata`, 6 cells of 100x272 px, one shared scale so tanks are larger than the JLTV; tanks are rotated so the gun points down). Outlines were traced by hand and refined with GrabCut along the edges. Type mapping: static gunner = M2 Bradley, double-shot mover = M1A2, fast double-shot = M1A2 SEPv3, heavy = M1E3, mover = Stryker, unarmed = JLTV. Ship collisions ignore them, and lightning cannot hit them (all other weapons and bombs can)
 - Stage 1 boss, the C-130J: two destructible wing pods shield the core (core takes 15% damage until both pods are down), three HP-based phases (aimed fans, ring bursts, dual spiral), on-screen HP bar
 
 ## Development plan
