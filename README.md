@@ -58,7 +58,7 @@ The laser pickup adds one laser to a stock of up to 30 (at 30 it gives +500 poin
 
 The shield pickup adds one shield to a stock of up to 30 (at 30 it gives +500 points). You start with 0. The shield button above the laser button (or **H** / **J**) uses one: the shield lasts 15 seconds of game time and absorbs one hit (the hit ends it early), and the button shows the countdown. It is half-transparent when the stock is 0. Pressing while a shield is up does nothing, and AI single mode raises it on its own when bullets crowd in.
 
-While the shield is up, a flowing ring of light (about 70 px in radius, twice the original size) circles the player: a soft pulsing halo, two counter-rotating arc rings and ten glowing beads with short trails orbiting the ship. It blinks during its last 2 seconds.
+While the shield is up, a single thin line (about 2 px wide, 70 px in radius, shader kind 28) circles the player. It blinks during its last 2 seconds.
 
 The invincibility pickup (V) has been removed from the drop table.
 
