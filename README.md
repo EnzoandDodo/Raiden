@@ -60,9 +60,26 @@ At startup a loading screen shows a progress bar and a percentage. Most of the b
 
 The first screen shows only the RAIDEN title and the START button. The best score, aircraft and difficulty lines are no longer shown there; the aircraft and difficulty are still set in settings (⚙). The title and button use a 3D lit look: the title has a stacked edge for depth, and a band of light runs across the title, the button and the START text. The title, including its 3D edge, is 0.7× and the START button and the loading bar 0.5× their first size.
 
+## Keyboard shortcuts
+
+The settings window (⚙) has a 快捷鍵說明 section that opens to list the keys:
+
+| Key | Action |
+|---|---|
+| Arrow keys / WASD | Move |
+| Space / B | Bomb |
+| N / M | Homing missiles |
+| L / K | Laser |
+| H / J | Shield |
+| I | Switch AI mode |
+| F | Fullscreen |
+| P / Esc | Settings (pause) |
+| Enter | Start / continue |
+| 1 – 4 | On the title screen, start with that aircraft |
+
 ## Version
 
-The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.4**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
+The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.5**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
 
 ## Difficulty
 
