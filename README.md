@@ -62,24 +62,22 @@ The first screen shows only the RAIDEN title and the START button. The best scor
 
 ## Keyboard shortcuts
 
-The settings window (⚙) has a 快捷鍵說明 section that opens to list the keys:
+Keys can be changed in settings (⚙) under 快捷鍵設定. Each action has two key slots. Click a slot, then press the new key. Esc cancels and Delete clears the slot. A key can belong to only one action: giving it to a new action removes it from the old one. 恢復預設 brings back the defaults. The keys are saved with the other settings. Enter (start / continue) and 1 – 4 (pick an aircraft on the title screen) are fixed.
 
-| Key | Action |
+| Action | Default keys |
 |---|---|
-| Arrow keys / WASD | Move |
-| Space / B | Bomb |
-| N / M | Homing missiles |
-| L / K | Laser |
-| H / J | Shield |
-| I | Switch AI mode |
-| F | Fullscreen |
-| P / Esc | Settings (pause) |
-| Enter | Start / continue |
-| 1 – 4 | On the title screen, start with that aircraft |
+| Move | Arrow keys / WASD |
+| Bomb | Space / B |
+| Homing missiles | N / M |
+| Laser | L / K |
+| Shield | H / J |
+| Switch AI mode | I |
+| Fullscreen | F |
+| Settings (pause) | P / Esc |
 
 ## Version
 
-The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.5**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
+The current version is shown at the bottom of the settings window (⚙). It is the `VER` constant in `raiden.html`, currently **v1.0.6**. Every update adds 1 to the last number (1.0.0 → 1.0.1 → 1.0.2 …).
 
 ## Difficulty
 
